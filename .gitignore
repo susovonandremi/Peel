@@ -10,6 +10,7 @@ dist/
 
 # Development artifacts and prompts
 peel-composer-prompts.md
+AGENT.md
 
 # Local API Keys or user credentials (if any)
 .env
