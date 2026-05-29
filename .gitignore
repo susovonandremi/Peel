@@ -1,0 +1,16 @@
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Package and build outputs
+*.zip
+peel-dist/
+dist/
+
+# Development artifacts and prompts
+peel-composer-prompts.md
+
+# Local API Keys or user credentials (if any)
+.env
+*.local

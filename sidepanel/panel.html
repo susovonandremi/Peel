@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+
+  <div id="panel-root" class="state-empty">
+
+    <!-- ── HEADER (always visible) ──────────────────────────── -->
+    <header class="panel-header">
+      <div class="logo">
+        <svg class="logo-mark" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="10" cy="10" r="9" stroke="var(--accent)" stroke-width="1.5"/>
+          <path d="M6 10 Q10 4 14 10 Q10 16 6 10Z" fill="var(--accent)" opacity="0.85"/>
+        </svg>
+        <span class="logo-wordmark">Peel</span>
+      </div>
+      <a href="../settings/settings.html" id="settings-link" class="settings-link" title="Settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </a>
+    </header>
+
+    <!-- ── STATE: EMPTY ─────────────────────────────────────── -->
+    <section class="state-view view-empty">
+      <div class="empty-hero">
+        <div class="hero-glow"></div>
+        <div class="hero-icon-wrap">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="19" stroke="var(--accent)" stroke-width="1.5" opacity="0.4"/>
+            <path d="M12 20 Q20 8 28 20 Q20 32 12 20Z" fill="var(--accent)"/>
+          </svg>
+        </div>
+        <h1 class="hero-title">Peel</h1>
+        <p class="hero-sub">Reverse-engineer any design system.<br>Two clicks.</p>
+        <p id="current-site" class="current-site">—</p>
+      </div>
+      <div class="empty-actions">
+        <button id="btn-fetch" class="btn btn-primary">Fetch Design Tokens</button>
+      </div>
+    </section>
+
+    <!-- ── STATE: FETCHING / RAW / PEELING (shared log view) ── -->
+    <section class="state-view view-log">
+      <div class="log-header">
+        <span class="log-label">Live Log</span>
+        <span id="log-site" class="log-site-name">—</span>
+      </div>
+      <div class="log-scroll" id="log-scroll">
+        <ul id="log" class="log-list" aria-live="polite" aria-atomic="false" aria-label="Extraction progress"></ul>
+      </div>
+      <div class="log-footer">
+        <!-- visible only in state-raw -->
+        <button id="btn-peel" class="btn btn-primary peel-btn">Peel with AI</button>
+        <!-- visible only when no key is set -->
+        <p class="no-key-warning" id="no-key-warning">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          No API key. <a href="../settings/settings.html">Open Settings →</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ── STATE: INTERPRETED ───────────────────────────────── -->
+    <section class="state-view view-interpreted">
+      <div class="personality-bar" id="personality-bar">
+        <span class="personality-label">Personality</span>
+        <p id="personality-text" class="personality-text">—</p>
+        <button id="btn-new-analysis" class="btn-new-analysis" title="Start a new analysis">New</button>
+      </div>
+
+      <nav class="tab-bar" role="tablist">
+        <button class="tab-btn active" role="tab" data-tab="colors"     aria-selected="true">Colors</button>
+        <button class="tab-btn"        role="tab" data-tab="typography" aria-selected="false">Type</button>
+        <button class="tab-btn"        role="tab" data-tab="spacing"    aria-selected="false">Space</button>
+        <button class="tab-btn"        role="tab" data-tab="effects"    aria-selected="false">Effects</button>
+        <button class="tab-btn"        role="tab" data-tab="components" aria-selected="false">Parts</button>
+        <button class="tab-btn"        role="tab" data-tab="export"     aria-selected="false">Export</button>
+      </nav>
+
+      <div class="tab-viewport">
+        <div id="tab-colors"     class="tab-panel active" role="tabpanel"></div>
+        <div id="tab-typography" class="tab-panel"        role="tabpanel"></div>
+        <div id="tab-spacing"    class="tab-panel"        role="tabpanel"></div>
+        <div id="tab-effects"    class="tab-panel"        role="tabpanel"></div>
+        <div id="tab-components" class="tab-panel"        role="tabpanel"></div>
+        <div id="tab-export"     class="tab-panel"        role="tabpanel">
+          <div class="export-actions">
+            <button id="btn-export-md"   class="btn btn-secondary">Download .md</button>
+            <button id="btn-export-html" class="btn btn-secondary">Download .html</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── STATE: ERROR ─────────────────────────────────────── -->
+    <section class="state-view view-error">
+      <div class="error-card">
+        <div class="error-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="15" y1="9" x2="9" y2="15"/>
+            <line x1="9" y1="9" x2="15" y2="15"/>
+          </svg>
+        </div>
+        <h2 class="error-title" id="error-title">Something went wrong</h2>
+        <p class="error-message" id="error-message">An unexpected error occurred.</p>
+        <button id="btn-retry" class="btn btn-primary">Try Again</button>
+        <a href="mailto:support@peel.design" class="error-report-link">Report this issue</a>
+      </div>
+    </section>
+
+  </div><!-- /#panel-root -->
+
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

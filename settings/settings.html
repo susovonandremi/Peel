@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peel — Settings</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="settings-container">
+    <header>
+      <div class="logo">
+        <span class="logo-icon">🍋</span>
+        <h1>Peel Settings</h1>
+      </div>
+    </header>
+
+    <main>
+      <section class="settings-group">
+        <label class="group-label">AI Provider</label>
+        <div class="radio-group">
+          <label class="radio-item">
+            <input type="radio" name="provider" value="claude" checked>
+            <span class="radio-label">Claude (Sonnet 4)</span>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="provider" value="openai">
+            <span class="radio-label">OpenAI (GPT-4o)</span>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="provider" value="gemini">
+            <span class="radio-label">Google (Gemini 2.5 Pro)</span>
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="provider" value="groq">
+            <span class="radio-label">Groq (Fast — Llama 3.3)</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="settings-group">
+        <label for="apiKey" class="group-label">API Key</label>
+        <div class="input-wrapper">
+          <input type="password" id="apiKey" placeholder="Enter your API key">
+          <button type="button" id="toggleKey" class="toggle-btn" title="Show/Hide">
+            <svg class="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          </button>
+        </div>
+        <p class="helper-text">Your key is stored locally in your browser sync storage.</p>
+      </section>
+
+      <section class="settings-group">
+        <label class="group-label">Model</label>
+        <div class="model-display" id="modelName">claude-sonnet-4-20250514</div>
+      </section>
+
+      <div class="actions">
+        <button id="saveBtn" class="btn-primary">Save Settings</button>
+        <span id="saveStatus" class="status-msg"></span>
+      </div>
+    </main>
+  </div>
+  <script src="settings.js"></script>
+</body>
+</html>
